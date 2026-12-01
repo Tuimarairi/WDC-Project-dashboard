@@ -1,0 +1,34 @@
+# SIG additions to ProZorro's "standards" codelists (pinned standards version below).
+# scripts/build_standards_overrides.py merges these into the upstream lists and writes
+# core/standards-overrides/, which docker-compose.yml mounts read-only over the originals.
+# Without these, the core rejects every SBD amount and every Solomon Islands organisation.
+
+standards_version: "1.0.303"
+
+currencies:
+  SBD:
+    num: "090"
+    code: SBD
+    currency: Solomon Islands dollar
+    title: Solomon Islands Dollar
+    name_en: Solomon Islands Dollar
+    name_uk: Долар Соломонових Островів
+    sign: SI$
+    archive: false
+    # Why: reg 56(1) requires tender prices in Solomon Islands Dollars. ISO 4217: SBD / 090.
+
+identifier_schemes:
+  # Neither code is registered with org-id.guide yet. Registering them (or adopting the
+  # codes org-id.guide assigns) is Gate 1 decision D-06.
+  - code: SB-CHR
+    category: SB
+    name: Solomon Islands Company Haus register (provisional SIG code)
+    description: Companies registered under the Companies Act 2009 (reg 4, "local company").
+    public-database: true
+    url: https://commerce.gov.sb/company-haus/
+  - code: SB-SIG
+    category: SB
+    name: Solomon Islands Government procuring entity (provisional SIG code)
+    description: Ministries and other procuring entities; identifiers are the ids in config/procuring-entities.yaml.
+    public-database: false
+    url: null

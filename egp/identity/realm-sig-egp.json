@@ -1,0 +1,1779 @@
+{
+  "realm": "sig-egp",
+  "displayName": "Solomon Islands Government e-GP",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "bruteForceProtected": true,
+  "passwordPolicy": "length(12) and notUsername(undefined) and notEmail(undefined)",
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "en"
+  ],
+  "defaultLocale": "en",
+  "roles": {
+    "realm": [
+      {
+        "name": "procurement_officer",
+        "description": "ministry scope; source: reg 4"
+      },
+      {
+        "name": "accountable_officer",
+        "description": "ministry scope; source: reg 36"
+      },
+      {
+        "name": "tpu_officer",
+        "description": "national scope; source: regs 37-38"
+      },
+      {
+        "name": "tpu_admin",
+        "description": "national scope; source: reg 38(1)(g)"
+      },
+      {
+        "name": "accountant_general",
+        "description": "national scope; source: reg 16(2)"
+      },
+      {
+        "name": "ps_moft",
+        "description": "national scope; source: reg 16(3)"
+      },
+      {
+        "name": "moft_budget_unit",
+        "description": "national scope; source: reg 46(4)"
+      },
+      {
+        "name": "ctb_member",
+        "description": "national scope; source: reg 20"
+      },
+      {
+        "name": "ctb_chair",
+        "description": "national scope; source: reg 20(2)"
+      },
+      {
+        "name": "ctb_secretary",
+        "description": "national scope; source: reg 27(3)-(4)"
+      },
+      {
+        "name": "mtb_member",
+        "description": "ministry scope; source: reg 30"
+      },
+      {
+        "name": "mtb_chair",
+        "description": "ministry scope; source: reg 30(2)"
+      },
+      {
+        "name": "mtb_secretary",
+        "description": "ministry scope; source: reg 35(3)-(4)"
+      },
+      {
+        "name": "tec_member",
+        "description": "tender scope; source: reg 39"
+      },
+      {
+        "name": "tec_chair",
+        "description": "tender scope; source: reg 39(3)(a)"
+      },
+      {
+        "name": "vendor_assessment_panel_member",
+        "description": "national scope; source: reg 43"
+      },
+      {
+        "name": "attorney_general_adviser",
+        "description": "national scope; source: reg 9(4)"
+      },
+      {
+        "name": "oversight_read_only",
+        "description": "national scope; source: RFI MoFT/e-GP/01 objectives (oversight bodies)"
+      },
+      {
+        "name": "tenderer",
+        "description": "external scope; source: reg 6(1)"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "procuring-entities",
+      "subGroups": [
+        {
+          "name": "OPMC",
+          "attributes": {
+            "entity_name": [
+              "Office of the Prime Minister and Cabinet"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MAL",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Agriculture and Livestock"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MCA",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Communication and Aviation"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MCILI",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Commerce, Industry, Labour and Immigration"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MCT",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Culture and Tourism"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MECDM",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Environment, Climate Change, Disaster Management and Meteorology"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MEHRD",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Education and Human Resources Development"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MFAET",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Foreign Affairs and External Trade"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MFMR",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Fisheries and Marine Resources"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MHA",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Home Affairs"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MHMS",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Health and Medical Services"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MID",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Infrastructure Development"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MJLA",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Justice and Legal Affairs"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MLHS",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Lands, Housing and Survey"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MMERE",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Mines, Energy and Rural Electrification"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MNPDC",
+          "attributes": {
+            "entity_name": [
+              "Ministry of National Planning and Development Coordination"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MOFR",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Forestry and Research"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MOFT",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Finance and Treasury"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MPGIS",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Provincial Government and Institutional Strengthening"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MPNSCS",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Police, National Security and Correctional Services"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MPS",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Public Service"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MRD",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Rural Development"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MTGPEA",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Traditional Governance, Peace and Ecclesiastical Affairs"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MWYCFA",
+          "attributes": {
+            "entity_name": [
+              "Ministry of Women, Youth, Children and Family Affairs"
+            ],
+            "entity_type": [
+              "ministry"
+            ],
+            "enabled": [
+              "true"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CPG",
+          "attributes": {
+            "entity_name": [
+              "Central Provincial Government"
+            ],
+            "entity_type": [
+              "provincial_government"
+            ],
+            "enabled": [
+              "false"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "CHPG",
+          "attributes": {
+            "entity_name": [
+              "Choiseul Provincial Government"
+            ],
+            "entity_type": [
+              "provincial_government"
+            ],
+            "enabled": [
+              "false"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GPG",
+          "attributes": {
+            "entity_name": [
+              "Guadalcanal Provincial Government"
+            ],
+            "entity_type": [
+              "provincial_government"
+            ],
+            "enabled": [
+              "false"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "IPG",
+          "attributes": {
+            "entity_name": [
+              "Isabel Provincial Government"
+            ],
+            "entity_type": [
+              "provincial_government"
+            ],
+            "enabled": [
+              "false"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MUPG",
+          "attributes": {
+            "entity_name": [
+              "Makira-Ulawa Provincial Government"
+            ],
+            "entity_type": [
+              "provincial_government"
+            ],
+            "enabled": [
+              "false"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MPG",
+          "attributes": {
+            "entity_name": [
+              "Malaita Provincial Government"
+            ],
+            "entity_type": [
+              "provincial_government"
+            ],
+            "enabled": [
+              "false"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "RBPG",
+          "attributes": {
+            "entity_name": [
+              "Rennell and Bellona Provincial Government"
+            ],
+            "entity_type": [
+              "provincial_government"
+            ],
+            "enabled": [
+              "false"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "TPG",
+          "attributes": {
+            "entity_name": [
+              "Temotu Provincial Government"
+            ],
+            "entity_type": [
+              "provincial_government"
+            ],
+            "enabled": [
+              "false"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WPG",
+          "attributes": {
+            "entity_name": [
+              "Western Provincial Government"
+            ],
+            "entity_type": [
+              "provincial_government"
+            ],
+            "enabled": [
+              "false"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "HCC",
+          "attributes": {
+            "entity_name": [
+              "Honiara City Council"
+            ],
+            "entity_type": [
+              "city_council"
+            ],
+            "enabled": [
+              "false"
+            ]
+          },
+          "subGroups": [
+            {
+              "name": "procurement-officers",
+              "realmRoles": [
+                "procurement_officer"
+              ]
+            },
+            {
+              "name": "accountable-officers",
+              "realmRoles": [
+                "accountable_officer"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board",
+              "realmRoles": [
+                "mtb_member"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-chair",
+              "realmRoles": [
+                "mtb_chair"
+              ]
+            },
+            {
+              "name": "ministerial-tender-board-secretary",
+              "realmRoles": [
+                "mtb_secretary"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "national",
+      "subGroups": [
+        {
+          "name": "treasury-procurement-unit",
+          "realmRoles": [
+            "tpu_officer"
+          ]
+        },
+        {
+          "name": "tpu-administrators",
+          "realmRoles": [
+            "tpu_admin"
+          ]
+        },
+        {
+          "name": "accountant-general",
+          "realmRoles": [
+            "accountant_general"
+          ]
+        },
+        {
+          "name": "ps-moft",
+          "realmRoles": [
+            "ps_moft"
+          ]
+        },
+        {
+          "name": "moft-budget-unit",
+          "realmRoles": [
+            "moft_budget_unit"
+          ]
+        },
+        {
+          "name": "central-tender-board",
+          "realmRoles": [
+            "ctb_member"
+          ]
+        },
+        {
+          "name": "central-tender-board-chair",
+          "realmRoles": [
+            "ctb_chair"
+          ]
+        },
+        {
+          "name": "central-tender-board-secretary",
+          "realmRoles": [
+            "ctb_secretary"
+          ]
+        },
+        {
+          "name": "vendor-assessment-panel",
+          "realmRoles": [
+            "vendor_assessment_panel_member"
+          ]
+        },
+        {
+          "name": "attorney-general-advisers",
+          "realmRoles": [
+            "attorney_general_adviser"
+          ]
+        },
+        {
+          "name": "oversight",
+          "realmRoles": [
+            "oversight_read_only"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tenderers",
+      "realmRoles": [
+        "tenderer"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "egp-portal",
+      "name": "e-GP portal",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "config": {
+            "claim.name": "groups",
+            "full.path": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ]
+}

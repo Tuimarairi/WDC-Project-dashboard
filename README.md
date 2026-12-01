@@ -8,6 +8,9 @@
 > (`https://tuimarairi.github.io/WDC-Project-dashboard/`) now redirects to the new dashboard.
 > The content below is kept for reference only.
 
+**Also in this repository:** [`egp/`](egp/README.md) — Phase 1 of the Solomon Islands Government
+e-GP system (MoFT RFI MoFT/e-GP/01), kept separate from the retired dashboard files.
+
 ---
 
 ## Original description

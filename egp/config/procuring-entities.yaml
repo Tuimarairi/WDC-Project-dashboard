@@ -1,0 +1,57 @@
+# Procuring entities for the e-GP system.
+#
+# Names and acronyms are taken from the Solomon Islands Government portal
+# (https://solomons.gov.sb): the "Ministries" menu, the tender-portal ministry tags,
+# and the news-category slugs. TPU must confirm the current machinery-of-government
+# list at Gate 1; ministries are renamed and merged between governments.
+#
+# Every ministry has a Ministerial Tender Board (reg 28), so each ministry entity
+# gets its own MTB, accountable officer and procurement officers in the identity realm.
+
+meta:
+  status: draft-for-tpu-validation
+  sources:
+    - https://solomons.gov.sb (Ministries menu, Dec 2026)
+    - https://solomons.gov.sb/portal_tender/ (ministry tags on tender notices, Dec 2026)
+    - https://solomons.gov.sb/wp-json/wp/v2/categories (category slugs, Dec 2026)
+
+entities:
+  - {id: OPMC, type: ministry, name: Office of the Prime Minister and Cabinet}
+  - {id: MAL, type: ministry, name: Ministry of Agriculture and Livestock}
+  - {id: MCA, type: ministry, name: Ministry of Communication and Aviation, note: Listed as a news category but not in the portal Ministries menu; confirm it is current.}
+  - {id: MCILI, type: ministry, name: "Ministry of Commerce, Industry, Labour and Immigration"}
+  - {id: MCT, type: ministry, name: Ministry of Culture and Tourism}
+  - {id: MECDM, type: ministry, name: "Ministry of Environment, Climate Change, Disaster Management and Meteorology", note: Listed as a news category but not in the portal Ministries menu; confirm the full current name.}
+  - {id: MEHRD, type: ministry, name: Ministry of Education and Human Resources Development}
+  - {id: MFAET, type: ministry, name: Ministry of Foreign Affairs and External Trade, note: Listed as a news category but not in the portal Ministries menu; confirm it is current.}
+  - {id: MFMR, type: ministry, name: Ministry of Fisheries and Marine Resources}
+  - {id: MHA, type: ministry, name: Ministry of Home Affairs}
+  - {id: MHMS, type: ministry, name: Ministry of Health and Medical Services}
+  - {id: MID, type: ministry, name: Ministry of Infrastructure Development}
+  - {id: MJLA, type: ministry, name: Ministry of Justice and Legal Affairs}
+  - {id: MLHS, type: ministry, name: "Ministry of Lands, Housing and Survey"}
+  - {id: MMERE, type: ministry, name: "Ministry of Mines, Energy and Rural Electrification"}
+  - {id: MNPDC, type: ministry, name: Ministry of National Planning and Development Coordination}
+  - {id: MOFR, type: ministry, name: Ministry of Forestry and Research}
+  - {id: MOFT, type: ministry, name: Ministry of Finance and Treasury, note: Hosts TPU, the Accountant-General, PS MOFT and the CTB secretariat (regs 20, 27, 37).}
+  - {id: MPGIS, type: ministry, name: Ministry of Provincial Government and Institutional Strengthening, note: Listed as a news category and tender tag but not in the portal Ministries menu.}
+  - {id: MPNSCS, type: ministry, name: "Ministry of Police, National Security and Correctional Services"}
+  - {id: MPS, type: ministry, name: Ministry of Public Service}
+  - {id: MRD, type: ministry, name: Ministry of Rural Development}
+  - {id: MTGPEA, type: ministry, name: "Ministry of Traditional Governance, Peace and Ecclesiastical Affairs"}
+  - {id: MWYCFA, type: ministry, name: "Ministry of Women, Youth, Children and Family Affairs"}
+
+  # Provincial governments are outside the Regulations' ministry structure. The RFI
+  # (T1) includes provincial users only "where included in the agreed scope", so they
+  # are loaded as disabled until SIG decides. IPG and GPG are acronyms the portal uses;
+  # the other provincial ids are placeholders chosen for this system.
+  - {id: CPG, type: provincial_government, name: Central Provincial Government, enabled: false}
+  - {id: CHPG, type: provincial_government, name: Choiseul Provincial Government, enabled: false}
+  - {id: GPG, type: provincial_government, name: Guadalcanal Provincial Government, enabled: false}
+  - {id: IPG, type: provincial_government, name: Isabel Provincial Government, enabled: false}
+  - {id: MUPG, type: provincial_government, name: Makira-Ulawa Provincial Government, enabled: false}
+  - {id: MPG, type: provincial_government, name: Malaita Provincial Government, enabled: false}
+  - {id: RBPG, type: provincial_government, name: Rennell and Bellona Provincial Government, enabled: false}
+  - {id: TPG, type: provincial_government, name: Temotu Provincial Government, enabled: false}
+  - {id: WPG, type: provincial_government, name: Western Provincial Government, enabled: false}
+  - {id: HCC, type: city_council, name: Honiara City Council, enabled: false}

@@ -1,0 +1,129 @@
+# Mapping of Solomon Islands procurement methods (config/procurement-rules.yaml)
+# onto procedure types in the ProZorro core engine (openprocurement.api).
+#
+# Fit ratings are a desk assessment from the ProZorro source and docs at the pinned
+# commit. They are candidates, not conclusions: each must be confirmed by configuring
+# and running a test tender in the Phase 2 configuration workshop.
+#   good    - the procedure's steps already match; configuration only
+#   partial - usable after configuration plus targeted changes
+#   gap     - no suitable procedure; needs a new procedure plugin or a separate module
+
+engine:
+  name: openprocurement.api (ProZorro CDB)
+  repository: https://github.com/ProzorroUKR/openprocurement.api
+  licence: Apache-2.0
+  pinned_commit: b603cf0a9b6afc52297b5788f338ffbcf4841de9
+
+mappings:
+  simple_procurement:
+    candidates: [belowThreshold]
+    fit: partial
+    reasons:
+      - SI simple procurement sends a Request for Quotations to at least 3 invited suppliers (reg 70); belowThreshold is an open, publicly advertised procedure.
+      - priceQuotation was rejected as a candidate because it depends on ProZorro's electronic catalogue profiles and auto-awards; SI has no such catalogue yet (RFI S11).
+      - SI requires a TPU compliance check before the purchase order is issued (Sch 1 para 2(d)(i)(A)); needs a workflow step outside the core.
+
+  national_competitive_tendering:
+    candidates: [aboveThreshold, belowThreshold]
+    fit: partial
+    reasons:
+      - Single-stage one-envelope open tendering with public opening matches the core open procedures.
+      - Minimum tendering period must be set to 14 calendar days (reg 53); ProZorro minimums follow Ukrainian law and its working-day calendar.
+      - LESR evaluation with sequential post-qualification (regs 62-63) must be checked against ProZorro's awarding order logic.
+      - Electronic submission and opening conflict with regs 57(5) and 61 until the Regulations are amended (LI-01).
+
+  international_competitive_tendering:
+    candidates: [aboveThresholdEU]
+    fit: partial
+    reasons:
+      - aboveThresholdEU supports English-language tenders and international bidders.
+      - Minimum tendering period must be 45 calendar days (reg 53).
+      - Up to 3 foreign payment currencies per tender (reg 56(3)); check multi-currency support (requestForProposal documents a multicurrency mode).
+      - Same legal dependency on electronic submission as national tendering (LI-01).
+
+  consulting_firm_qcbs:
+    candidates: [competitiveDialogueEU, requestForProposal]
+    fit: gap
+    reasons:
+      - SI requires Quality-Cost Based Selection with quality weighted 70-80%, an EOI stage, a short list of at least 5, and technical envelopes opened before financial ones (Sch 8 paras 7-13).
+      - No core procedure was found that implements a two-envelope technical-first QCBS with a combined weighted score; expect a new procedure plugin.
+
+  individual_consultant:
+    candidates: [requestForProposal]
+    fit: gap
+    reasons:
+      - Ranking and short-listing of individuals (Sch 8 paras 18-23) has no direct core equivalent.
+
+  bid_waiver:
+    candidates: [reporting, negotiation, negotiation.quick]
+    fit: partial
+    reasons:
+      - Limited procedures can record the resulting contract.
+      - The SI approval chain (accountable officer request, PS declaration, MTB, TPU, CTB; reg 75) is not modelled in the core and needs a workflow module.
+
+  period_contract:
+    candidates: [closeFrameworkAgreementUA, closeFrameworkAgreementSelectionUA]
+    fit: partial
+    reasons:
+      - Framework agreements plus call-off selection match the structure of period contracts.
+      - SI-specific rules must be added: at least 3 awards per tender, 12-month maximum, no renewal, one extension of up to 12 months, and rejection of unit prices more than 5% above the compliant average (regs 78, 80).
+
+  asset_disposal:
+    candidates: []
+    fit: gap
+    reasons:
+      - openprocurement.api handles buying, not selling. Highest-bid disposal (Sch 9) and forward e-auctions (RFI S5) need a separate module.
+      - Sch 9 requires security and payment in cash or bank cheque (LI-04).
+
+# status: done = working in Phase 1 (proved by scripts/smoke_test.py where noted)
+#         fork = needs a code change in the SIG fork of the core (Phase 2)
+#         open = needs a SIG decision or an in-country service first
+localisation_changes:
+  - id: currency
+    status: done
+    finding: Every money value (plans, tenders, bids, contracts) accepted only UAH, USD, EUR, GBP, NOK, SEK, RUB, PLN, MXN, and defaulted to UAH. Smoke test rejected SBD with HTTP 422.
+    change: core/standards-additions.yaml adds SBD to the currency codelist, mounted over the upstream file. Smoke test now creates an SBD plan (HTTP 201). The UAH default remains; the SIG front end must always send SBD until the fork changes the default.
+  - id: organisation_identifiers
+    status: done
+    finding: Organisation identifiers must use one of 158 org-id.guide schemes; none is for Solomon Islands. Smoke test rejected SIG ministries with HTTP 422.
+    change: Provisional schemes SB-SIG (procuring entities) and SB-CHR (Company Haus companies) added by codelist override. Registering official codes with org-id.guide is Gate 1 decision D-06.
+  - id: timezone
+    status: done
+    finding: The image sets TZ=Europe/Kiev.
+    change: TZ=Pacific/Guadalcanal in docker-compose.yml. Smoke test shows timestamps at +11:00.
+  - id: country_names
+    status: fork
+    finding: address.countryName is validated against the Ukrainian country names only ("Соломонові Острови"); "Solomon Islands" is rejected. Conflicts with reg 89 (English).
+    change: Accept the English name (name_en) or the ISO code in the address validator (src/openprocurement/api/procedure/models/address.py). The smoke test uses the Ukrainian name as a labelled stand-in until then.
+  - id: record_id_prefix
+    status: fork
+    finding: Plan, tender and framework ids are hard-coded as UA-P-..., UA-..., UA-F-....
+    change: Make the prefix configurable and use a SIG prefix. Publishing OCDS data (RFI S10) also needs an OCID prefix registered with the Open Contracting Partnership.
+  - id: funding_sources
+    status: fork
+    finding: Budget breakdown titles are Ukrainian funding sources (state, crimea, local, own, fund, loan, other); "state" demands a Ukrainian budget programme code (KPK).
+    change: Replace with the funding sources in reg 5 (Government Budget, appropriated donor funds, special funds, statutory funds, development-partner financing) and link budget lines to Dynamics 365 (Phase 4).
+  - id: holiday_calendar
+    status: open
+    finding: Working-day calculations load Ukrainian holiday calendars from the ProZorro standards package.
+    change: Supply a Solomon Islands public holiday calendar. The Regulations count calendar days (reg 4), but some core procedures count working days. Gazetted holiday list needed from TPU.
+  - id: external_services
+    status: open
+    finding: The default service.ini calls Ukrainian government services for documents, e-signatures, rendering, catalogues and dictionaries (*.prozorro.gov.ua).
+    change: core/service.ini.template points these at in-country SIG endpoints. Each service must be provided in-country or disabled before production (data sovereignty, RFI T1).
+  - id: credentials
+    status: done
+    finding: The upstream etc/auth.ini ships shared test credentials.
+    change: scripts/gen_secrets.py generates fresh credentials into the gitignored secrets/ directory.
+  - id: server_worker
+    status: done
+    finding: The image's default command runs gunicorn with a gevent (WSGI) worker, but the app is aiohttp; every request failed with a TypeError.
+    change: docker-compose.yml runs aiohttp.GunicornWebWorker, as upstream's own compose file does.
+  - id: language
+    status: open
+    finding: Much of the procedure documentation is in Ukrainian.
+    change: Produce English user and administrator documentation (reg 89 requires English).
+  - id: classification
+    status: open
+    finding: Item classification uses ProZorro's dictionaries service.
+    change: Load the commodity classification SIG selects at Gate 1 (UNSPSC or CPV, RFI S10). UNSPSC requires registration with its owner; CPV is published by the EU.

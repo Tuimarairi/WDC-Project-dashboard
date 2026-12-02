@@ -1,0 +1,103 @@
+{
+  "UAH": {
+    "num": "980",
+    "code": "UAH",
+    "currency": "Ukrainian hryvnia",
+    "title": "Hryvnia",
+    "name_en": "Hryvnia",
+    "name_uk": "Гривня",
+    "abbr_uk": "грн",
+    "sign": "₴",
+    "archive": false
+  },
+  "USD": {
+    "num": "840",
+    "code": "USD",
+    "currency": "United States dollar",
+    "title": "US Dollar",
+    "name_en": "US Dollar",
+    "name_uk": "Долар",
+    "sign": "$",
+    "archive": false
+  },
+  "EUR": {
+    "num": "978",
+    "code": "EUR",
+    "currency": "Euro",
+    "title": "Euro",
+    "name_en": "Euro",
+    "name_uk": "Євро",
+    "sign": "€",
+    "archive": false
+  },
+  "GBP": {
+    "num": "826",
+    "code": "GBP",
+    "currency": "Pound sterling",
+    "title": "Pound Sterling",
+    "name_en": "Pound Sterling",
+    "name_uk": "Фунт стерлінгів",
+    "sign": "£",
+    "archive": false
+  },
+  "NOK": {
+    "num": "578",
+    "code": "NOK",
+    "currency": "Norwegian Krone",
+    "title": "Norwegian Krone",
+    "name_en": "Norwegian Krone",
+    "name_uk": "Норвезька крона",
+    "sign": "NKr",
+    "archive": false
+  },
+  "SEK": {
+    "num": "752",
+    "code": "SEK",
+    "currency": "Swedish Krona",
+    "title": "Swedish Krona",
+    "name_en": "Swedish Krona",
+    "name_uk": "Шведська крона",
+    "sign": "kr",
+    "archive": false
+  },
+  "RUB": {
+    "num": "643",
+    "code": "RUB",
+    "currency": "Russian ruble",
+    "title": "Russian Ruble",
+    "name_en": "Russian Ruble",
+    "name_uk": "Російський рубль",
+    "sign": "₽",
+    "archive": true
+  },
+  "PLN": {
+    "num": "985",
+    "code": "PLN",
+    "currency": "Polish zloty",
+    "title": "Polish Zloty",
+    "name_en": "Polish Zloty",
+    "name_uk": "Польський злотий",
+    "sign": "zł",
+    "archive": false
+  },
+  "MXN": {
+    "num": "484",
+    "code": "MXN",
+    "currency": "Mexican Peso",
+    "title": "Mexican Peso",
+    "name_en": "Mexican Peso",
+    "name_uk": "Мексиканське песо",
+    "sign": "Mex$",
+    "archive": false
+  },
+  "SBD": {
+    "num": "090",
+    "code": "SBD",
+    "currency": "Solomon Islands dollar",
+    "title": "Solomon Islands Dollar",
+    "name_en": "Solomon Islands Dollar",
+    "name_uk": "Долар Соломонових Островів",
+    "sign": "SI$",
+    "archive": false
+  }
+}

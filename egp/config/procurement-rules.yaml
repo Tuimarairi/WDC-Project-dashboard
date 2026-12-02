@@ -1,0 +1,506 @@
+# Solomon Islands Government procurement rules, encoded for the e-GP system.
+#
+# Every rule cites its source. "reg N" = Public Financial Management (Procurement)
+# Regulations 2021; "Sch N" = a Schedule to those Regulations; "PFM Act Pt 9" = Part 9
+# of the Public Financial Management Act 2013.
+# Value bands are in SBD (reg 56(1)); "day" means calendar day (reg 4).
+# Status: DRAFT for TPU validation at Gate 1. Nothing here is authoritative until signed off.
+
+meta:
+  sources:
+    regulations:
+      title: Public Financial Management (Procurement) Regulations 2021
+      instrument: S.I. No. 205 of 2021, Legal Notice No. 273, Extra-ordinary Gazette No. 244, 14 Oct 2021
+      url: https://solomons.gov.sb/wp-content/uploads/2021/10/Gaz-No.-244-Sup-No.-205-Thursday-14th-October-2021-.pdf
+    act:
+      title: Public Financial Management Act 2013 (No. 9 of 2013)
+      url: https://solomons.gov.sb/portal_tender/wp-content/uploads/2026/12/Public-Financial-Management-Act-2013.pdf
+      note: Scanned copy without a text layer; read by OCR. Section numbers must be checked against an authoritative copy.
+  currency: SBD
+  currency_source: reg 56(1)
+  day_basis: calendar
+  day_basis_source: reg 4 ("day" means a calendar day)
+  timezone: Pacific/Guadalcanal
+  language: en
+  language_source: reg 89(b)
+  status: draft-for-tpu-validation
+
+categories:
+  - id: goods
+    source: reg 4, reg 14(2)(a)(i)
+  - id: works
+    source: reg 4, reg 14(2)(a)(iv)
+  - id: consulting_services
+    source: reg 4, reg 14(2)(a)(ii)
+  - id: non_consulting_services
+    source: reg 4, reg 14(2)(a)(iii)
+
+# Banded rules. Each list must cover [0, infinity) without gaps or overlaps, except
+# for gaps recorded in known_gaps (each tied to a legal issue in docs/legal-regulatory-mapping.md).
+# A band with a null outcome must name the legal issue that explains why.
+bands:
+  method_goods_works_non_consulting:
+    applies_to: [goods, works, non_consulting_services]
+    known_gaps:
+      - at: 5000000
+        issue: LI-07
+    items:
+      - min: {value: 0, inclusive: true}
+        max: {value: 10000, inclusive: true}
+        outcome: null
+        issue: LI-05
+        note: The Regulations prescribe no method at or below SBD 10,000.
+      - min: {value: 10000, inclusive: false}
+        max: {value: 100000, inclusive: true}
+        outcome: simple_procurement
+        source: reg 4 ("simple procurement"), regs 69-72
+      - min: {value: 100000, inclusive: false}
+        max: {value: 5000000, inclusive: false}
+        outcome: national_competitive_tendering
+        source: reg 50(1)(a), reg 50(2)(a)
+        override:
+          outcome: international_competitive_tendering
+          when: Accountable officer, in consultation with TPU, is satisfied domestic market capacity is limited.
+          source: reg 50(2)(b)(iii)
+      - min: {value: 5000000, inclusive: false}
+        max: null
+        outcome: international_competitive_tendering
+        source: reg 50(2)(b)(i)
+
+  award_authority:
+    applies_to: [goods, works, consulting_services, non_consulting_services]
+    items:
+      - min: {value: 0, inclusive: true}
+        max: {value: 10000, inclusive: true}
+        outcome: null
+        issue: LI-05
+      - min: {value: 10000, inclusive: false}
+        max: {value: 100000, inclusive: true}
+        outcome: procurement_officer
+        source: reg 72(1) (purchase order to the LESC quotation)
+        prerequisites:
+          - id: tpu_compliance_check
+            source: Sch 1 para 2(d)(i)(A)-(B)
+      - min: {value: 100000, inclusive: false}
+        max: {value: 500000, inclusive: false}
+        outcome: ministerial_tender_board
+        source: reg 29(1)
+        prerequisites:
+          - id: tpu_approval_of_tender_documents
+            source: reg 15(2), reg 29(1)
+          - id: accountant_general_endorsement_to_tender
+            source: reg 29(1)
+      - min: {value: 500000, inclusive: true}
+        max: null
+        outcome: central_tender_board
+        source: reg 19(1)
+        prerequisites:
+          - id: tpu_approval_of_tender_documents
+            source: reg 15(2)
+          - id: mtb_recommendation
+            source: reg 19(2)(c), reg 29(2)(a)
+          - id: ctb_tender_number
+            source: reg 29(2)(c)(iii)(C)
+
+  contract_signature:
+    applies_to: [goods, works, consulting_services, non_consulting_services]
+    items:
+      - min: {value: 0, inclusive: true}
+        max: {value: 100000, inclusive: true}
+        outcome:
+          signatories: [accountable_officer_or_authorised_officer, counterparty]
+          countersignatory: null
+          personal_signature_required: false
+        source: reg 72(2)(b) (purchase orders); reg 16 does not apply below SBD 100,000
+      - min: {value: 100000, inclusive: false}
+        max: {value: 500000, inclusive: false}
+        outcome:
+          signatories: [accountable_officer, counterparty]
+          countersignatory: accountant_general
+          personal_signature_required: true
+          delegation_allowed: false
+        source: reg 16(2), reg 16(4)
+        issue: LI-02
+      - min: {value: 500000, inclusive: true}
+        max: null
+        outcome:
+          signatories: [accountable_officer, counterparty]
+          countersignatory: ps_moft
+          personal_signature_required: true
+          delegation_allowed: false
+        source: reg 16(3), reg 16(4)
+        issue: LI-02
+
+  tender_security:
+    applies_to: [goods, works, consulting_services, non_consulting_services]
+    items:
+      - min: {value: 0, inclusive: true}
+        max: {value: 5000000, inclusive: true}
+        outcome:
+          form: tender_securing_declaration
+        source: reg 54(3)
+      - min: {value: 5000000, inclusive: false}
+        max: null
+        outcome:
+          form: [unconditional_bank_guarantee, bank_cheque]
+          min_percent_of_tender_value: 2
+          valid_days_after_tender_validity: 28
+        source: reg 54(1)-(2)
+        issue: LI-04
+
+  performance_security:
+    applies_to: [goods, works, consulting_services, non_consulting_services]
+    items:
+      - min: {value: 0, inclusive: true}
+        max: {value: 5000000, inclusive: true}
+        outcome:
+          form: performance_securing_declaration
+        source: reg 4 ("performance securing declaration")
+      - min: {value: 5000000, inclusive: false}
+        max: null
+        outcome:
+          form: [bank_guarantee, bond, other_financial_instrument]
+        source: reg 4 ("performance security")
+
+  asset_disposal:
+    applies_to: [disposable_non_current_moveable_asset]
+    value_basis: scrap_value
+    items:
+      - min: {value: 0, inclusive: true}
+        max: {value: 10000, inclusive: true}
+        outcome: null
+        issue: LI-05
+        note: Sch 9 para 2 lets Permanent Secretaries decide only for assets with NO scrap value; scrap values up to SBD 10,000 are not prescribed.
+      - min: {value: 10000, inclusive: false}
+        max: {value: 100000, inclusive: true}
+        outcome:
+          method: three_quotes
+          min_quotes: 3
+          decided_by: accountable_officer
+        source: Sch 9 para 3(1)
+      - min: {value: 100000, inclusive: false}
+        max: {value: 500000, inclusive: true}
+        outcome:
+          method: competitive_tendering_highest_bid
+          conducted_by: ministerial_tender_board
+          approved_by: ps_moft
+        source: Sch 9 para 3(2)
+      - min: {value: 500000, inclusive: false}
+        max: null
+        outcome:
+          method: competitive_tendering_highest_bid
+          conducted_by: ministerial_tender_board
+          approved_by: central_tender_board
+        source: Sch 9 para 3(3)
+
+  standard_contract_form_works:
+    applies_to: [works]
+    items:
+      - min: {value: 0, inclusive: true}
+        max: {value: 2500000, inclusive: true}
+        outcome: tpu_standard_documents
+        source: reg 9(1)
+      - min: {value: 2500000, inclusive: false}
+        max: null
+        outcome: fidic_conditions_of_contract_for_construction_2017
+        source: reg 9(2)
+        issue: LI-12
+
+methods:
+  simple_procurement:
+    categories: [goods, works, non_consulting_services]
+    document: request_for_quotations_form
+    min_quotations: 3
+    min_days_to_respond: 7
+    min_quotation_validity_days: 30
+    evaluation: comparative_bid_analysis_lesc
+    award_instrument: purchase_order
+    source: regs 69-72, Sch 1 para 2
+  national_competitive_tendering:
+    categories: [goods, works, non_consulting_services]
+    procedure: single_stage_one_envelope
+    eligibility: national_tenderers_only
+    min_tendering_period_days: 14
+    advertising: [national_newspaper, public_government_website]
+    evaluation: lesr
+    source: reg 4, reg 50(2)(a), reg 51(1), reg 52(1), reg 53
+  international_competitive_tendering:
+    categories: [goods, works, non_consulting_services]
+    procedure: single_stage_one_envelope
+    eligibility: national_and_international_tenderers
+    min_tendering_period_days: 45
+    advertising: [national_newspaper, public_government_website, international_media_or_electronic_tender_platform]
+    evaluation: lesr
+    max_foreign_currencies: 3
+    source: reg 4, reg 50(2)(b), reg 51(1), reg 52(3), reg 53, reg 56(3)
+  consulting_firm_qcbs:
+    categories: [consulting_services]
+    procedure: two_envelope_technical_first
+    stages: [expression_of_interest, short_list, request_for_proposals, technical_evaluation, financial_evaluation, combined_ranking, negotiation, award]
+    min_eoi_period_days: 14
+    min_short_list_size: 5
+    quality_weight_percent: {min: 70, max: 80}
+    criteria_approved_by: accountant_general
+    international_above: 5000000
+    source: reg 50(2)(b)(ii), reg 62(2)(b), Sch 8 paras 7-15
+    issue: LI-01
+  individual_consultant:
+    categories: [consulting_services]
+    procedure: ranking_and_short_list
+    source: Sch 8 paras 18-23
+  bid_waiver:
+    categories: [goods, works, consulting_services, non_consulting_services]
+    grounds:
+      - id: public_emergency
+        source: reg 74(2)
+      - id: declared_disaster
+        source: reg 74(3)
+      - id: genuine_market_limitation
+        source: reg 74(4)
+      - id: specialised_two_or_fewer_suppliers
+        source: reg 74(5)
+    approval_chain: [accountable_officer_request, ps_declaration, ministerial_tender_board, tpu, central_tender_board]
+    delegations:
+      - value: {min: 10000, min_inclusive: false, max: 100000, max_inclusive: true}
+        delegate: accountant_general
+        source: reg 24(1)(b)
+      - value: {min: 100000, min_inclusive: false, max: null}
+        delegate: ps_moft
+        source: reg 24(1)(c)
+    source: regs 73-75
+    issue: LI-11
+  period_contract:
+    categories: [goods, non_consulting_services]
+    awarded_by: central_tender_board
+    responsible: ps_moft
+    procedure: competitive_tendering
+    min_awards_per_tender: 3
+    max_duration_months: 12
+    renewable: false
+    max_extension_months: 12
+    extension_requires: [central_tender_board_approval, ps_moft_countersignature, unit_price_unchanged]
+    reject_unit_price_above_average_percent: 5
+    exclusive_across_ministries: true
+    source: regs 76-81
+  asset_disposal:
+    categories: [disposable_non_current_moveable_asset]
+    evaluation: highest_evaluated_substantially_responsive
+    basis: as_is_where_is
+    eligibility: [solomon_islands_citizens, local_companies]
+    tender_security: {percent: 2, forms: [cash, bank_cheque], currency: SBD}
+    payment_forms: [cash, bank_cheque]
+    source: Sch 9
+    issue: LI-04
+
+evaluation:
+  lesr:
+    steps: [preliminary_pass_fail, detailed_pass_fail, rank_by_price, declare_lesr, post_qualification_in_rank_order]
+    minor_errors_may_be_rectified: true
+    low_price_not_grounds_for_rejection_if_passed: true
+    source: reg 62, reg 63, reg 85(3)
+  qcbs:
+    combined_score: technical_plus_financial
+    financial_envelopes_of_failed_technical: returned_unopened_after_contract_signing
+    ranking_confidential: true
+    source: Sch 8 paras 10-13
+  pre_qualification:
+    allowed_for: [large_complex_works, large_specialised_or_complex_goods_or_services]
+    min_application_period_days: 28
+    source: reg 59
+
+timelines:
+  - id: nct_min_tendering_period
+    days: 14
+    rule: minimum
+    source: reg 53
+  - id: ict_min_tendering_period
+    days: 45
+    rule: minimum
+    source: reg 53
+  - id: transport_works_over_5m_min_tendering_period
+    days: 21
+    rule: minimum
+    source: Sch 5 para 4
+    issue: LI-13
+  - id: prequalification_min_application_period
+    days: 28
+    rule: minimum
+    source: reg 59
+  - id: pre_tender_conference_min_after_advert
+    days: 7
+    rule: minimum
+    source: reg 60(1)
+  - id: tender_validity_min
+    days: 90
+    rule: minimum
+    source: reg 55(1)(a)
+  - id: tender_security_validity_after_tender_validity
+    days: 28
+    rule: minimum
+    source: reg 54(2)(a)(ii)
+  - id: rfq_min_response_time
+    days: 7
+    rule: minimum
+    source: reg 70(1)(b)
+  - id: quotation_min_validity
+    days: 30
+    rule: minimum
+    source: reg 70(2)(b)
+  - id: consulting_eoi_min_period
+    days: 14
+    rule: minimum
+    source: Sch 8 para 7(1)(d)
+  - id: performance_security_after_award_letter
+    days: 30
+    rule: maximum
+    source: reg 66(3)(a)
+  - id: licensing_registration_after_award_letter
+    days: 45
+    rule: maximum
+    source: reg 66(3)(b)
+  - id: ctb_award_publication_after_award_letter
+    days: 7
+    rule: maximum
+    source: reg 67
+  - id: exchange_rate_reference_window_before_closing
+    days: 28
+    rule: window
+    source: reg 56(2)(a)
+
+calendar_rules:
+  - id: procurement_plan_review_deadline
+    rule: Each plan must be reviewed at least once before the end of June of the financial year.
+    source: reg 46(3)(a)
+  - id: procurement_plan_expiry
+    rule: An approved plan lapses on 31 December of its financial year, or when a variation is approved.
+    source: reg 46(5)
+  - id: board_annual_report_deadline
+    rule: CTB and each MTB report to the Minister before 1 May for the previous year.
+    source: reg 25(3), reg 33(3)
+  - id: ctb_min_meetings_per_year
+    rule: The CTB meets at least 4 times a year.
+    source: reg 26(1)
+  - id: plan_progress_report
+    rule: Procurement officers report plan progress to the accountable officer each month.
+    source: reg 48(c)
+
+boards:
+  central_tender_board:
+    members: [ps_moft, accountant_general, ps_development_planning, ps_infrastructure, attorney_general, rotating_ps]
+    chair: ps_moft
+    quorum: 4
+    electronic_participation: true
+    resolution_signed_by: all_members_present
+    casting_vote: chair
+    source: regs 18-27
+  ministerial_tender_board:
+    max_members: 5
+    chair: ps_of_ministry
+    chair_for_moft: moft_under_secretary
+    quorum: 3
+    electronic_participation: true
+    resolution_signed_by: all_members_present
+    casting_vote: chair
+    source: regs 28-35
+  tender_evaluation_committee:
+    established_by: ministerial_tender_board
+    min_members: 3
+    composition: chair_plus_at_least_two
+    requires_technical_member: true
+    source: regs 39-40
+  vendor_assessment_panel:
+    chair: director_internal_audit_moft
+    convened_by: ps_moft
+    source: regs 41-44
+
+separation_of_duties:
+  - id: moft_staff_not_on_other_ministry_tec
+    rule: A person who works in MOFT may not be a member of another ministry's Tender Evaluation Committee.
+    enforced_at: tec_appointment
+    source: reg 39(6)
+  - id: tpu_observer_only_on_moft_tec
+    rule: TPU staff may attend MOFT's Tender Evaluation Committee only as observers.
+    enforced_at: tec_meeting_access
+    source: reg 40(3)
+  - id: conflicted_board_member_excluded
+    rule: A board member with a declared interest takes no part in the deliberation or decision and does not count toward quorum.
+    enforced_at: board_decision
+    source: reg 22(2), reg 31(2)
+  - id: no_countersignature_delegation
+    rule: The Accountant-General and PS MOFT must countersign personally; delegation is not permitted.
+    enforced_at: contract_signature
+    source: reg 16(4)
+  - id: no_contract_before_preconditions
+    rule: A contract must not be signed until every precondition in the tender documents or letter of award is met.
+    enforced_at: contract_signature
+    source: reg 66(1)
+
+prohibitions:
+  - id: preferred_tenderer_panels
+    rule: No panel of preferred tenderers or similar restrictive arrangement.
+    source: reg 87(a)
+    issue: LI-10
+  - id: bracketing
+    rule: No upper/lower price limits used to exclude tenders.
+    source: reg 87(b)
+  - id: splitting_to_avoid_rules
+    rule: No package may be split into lots, or transaction apportioned, to avoid the procurement rules.
+    source: reg 47(1)(d), PFM Act Pt 9
+  - id: late_tenders
+    rule: Tenders received after closing are rejected, recorded and returned unopened.
+    source: reg 53(4), reg 61(8)
+
+transparency:
+  - id: advertise_on_public_government_website
+    rule: Every tender is advertised on a free public Government website and at least once in a national newspaper.
+    source: reg 52(1)
+  - id: board_decisions_public
+    rule: Board decisions are public records and awards are published without delay.
+    source: reg 25(2), reg 33(2)
+  - id: public_procurement_register
+    rule: Each board keeps a register of its procurement activities, open to public inspection.
+    source: reg 25(2)(e), reg 33(2)(e)
+  - id: disqualified_bidders_list
+    rule: The CTB keeps the List of Disqualified Bidders and Contractors.
+    source: reg 19(2)(j)
+  - id: debriefing_on_request
+    rule: Unsuccessful tenderers may request written reasons or a debriefing.
+    source: reg 68
+  - id: complaints_path
+    rule: Complaint to awarding board, then CTB, then Ombudsman.
+    source: Sch 1 para 3
+
+confidentiality:
+  - id: cost_estimates_confidential
+    source: reg 85(1)-(2), reg 90(2)
+  - id: qcbs_ranking_confidential
+    source: Sch 8 para 13(1)
+  - id: tec_absolute_confidentiality
+    source: reg 40(4)(c)
+
+records:
+  retention_years_min: 7
+  source: reg 88
+  communications: {written: true, language: en, source: reg 89}
+  conflict_of_interest_register: {board: central_tender_board, electronic_form_permitted: true, source: reg 21}
+
+roles:
+  - {id: procurement_officer, scope: ministry, source: reg 4}
+  - {id: accountable_officer, scope: ministry, source: reg 36}
+  - {id: tpu_officer, scope: national, source: regs 37-38}
+  - {id: tpu_admin, scope: national, source: reg 38(1)(g)}
+  - {id: accountant_general, scope: national, source: reg 16(2), reg 29(1), reg 37(2)}
+  - {id: ps_moft, scope: national, source: reg 16(3), reg 20(2), reg 77}
+  - {id: moft_budget_unit, scope: national, source: reg 46(4), reg 47(2)(a)}
+  - {id: ctb_member, scope: national, source: reg 20}
+  - {id: ctb_chair, scope: national, source: reg 20(2)}
+  - {id: ctb_secretary, scope: national, source: reg 27(3)-(4)}
+  - {id: mtb_member, scope: ministry, source: reg 30}
+  - {id: mtb_chair, scope: ministry, source: reg 30(2)}
+  - {id: mtb_secretary, scope: ministry, source: reg 35(3)-(4)}
+  - {id: tec_member, scope: tender, source: reg 39}
+  - {id: tec_chair, scope: tender, source: reg 39(3)(a)}
+  - {id: vendor_assessment_panel_member, scope: national, source: reg 43}
+  - {id: attorney_general_adviser, scope: national, source: reg 9(4)}
+  - {id: oversight_read_only, scope: national, source: RFI MoFT/e-GP/01 objectives (oversight bodies)}
+  - {id: tenderer, scope: external, source: reg 6(1)}
